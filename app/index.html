@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>年度回顧</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span>年度回顧</div>
+    <p class="offline"><span class="lock" aria-hidden="true"></span>離線處理：這個頁面被禁止連上網路</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="view-import">
+    <div class="hero">
+      <h1>把一整年的數位足跡，<br>變成一則故事</h1>
+      <p>匯入你從 YouTube、LINE、Spotify 下載的個人資料，看看這一年你都在看什麼、跟誰聊天、聽什麼歌。</p>
+    </div>
+
+    <label class="drop" id="drop">
+      <input type="file" id="file-input" multiple accept=".json,.html,.htm,.txt,.zip">
+      <span class="drop-main">把匯出的檔案拖進來，或點這裡選擇</span>
+      <span class="drop-sub">可以一次放多個檔案；Google 的 ZIP 壓縮檔直接放進來就好，不用先解壓縮</span>
+    </label>
+    <div class="row">
+      <button class="btn" id="demo-btn" type="button">沒有資料？先看示範</button>
+      <span class="status" id="status" role="status"></span>
+    </div>
+    <ul class="notes" id="notes" aria-live="polite"></ul>
+
+    <h2 class="section-title">怎麼下載自己的資料</h2>
+    <div class="howto">
+      <article class="card">
+        <h3>YouTube 觀看紀錄</h3>
+        <ol>
+          <li>開啟 Google Takeout（takeout.google.com）</li>
+          <li>先「取消全選」，只勾「YouTube 和 YouTube Music」</li>
+          <li>在「多種格式」把記錄改成 JSON（HTML 也可以，但慢一點）</li>
+          <li>建立匯出，下載 ZIP 檔後直接拖進來</li>
+        </ol>
+        <p class="muted">匯出檔只有「看了哪支影片、什麼時候」，沒有觀看時長。</p>
+      </article>
+      <article class="card">
+        <h3>LINE 聊天記錄</h3>
+        <ol>
+          <li>打開想回顧的聊天室</li>
+          <li>右上角選單 →「其他設定」</li>
+          <li>「傳送聊天記錄」，存成文字檔（.txt）</li>
+          <li>每個聊天室各一個檔案，可以一起拖進來</li>
+        </ol>
+        <p class="muted">只有文字，不含照片與貼圖本身。聊天記錄有其他人的訊息，請不要隨意分享畫面。</p>
+      </article>
+      <article class="card">
+        <h3>Spotify 聽歌紀錄</h3>
+        <ol>
+          <li>到 Spotify 帳戶的「隱私設定」</li>
+          <li>申請「下載你的資料」（帳戶資料）</li>
+          <li>收到通知信後下載 ZIP 檔</li>
+          <li>整個 ZIP 拖進來，會自動找出聽歌紀錄</li>
+        </ol>
+        <p class="muted">Spotify 處理申請需要一段時間，要提早申請。</p>
+      </article>
+    </div>
+    <p class="privacy">
+      所有分析都在你的瀏覽器裡完成。這個頁面的 Content-Security-Policy 設定了 <code>connect-src 'none'</code>，
+      瀏覽器會擋下任何網路連線，所以資料就算想傳也傳不出去。重新整理頁面，資料就會消失。
+    </p>
+  </section>
+
+  <section id="view-overview" hidden>
+    <div class="toolbar">
+      <h1 id="overview-title"></h1>
+      <select id="year-select" aria-label="年份"></select>
+      <div class="spacer"></div>
+      <button class="btn btn-primary" id="play-btn" type="button">▶ 播放年度回顧</button>
+      <button class="btn" id="card-btn" type="button">下載分享圖卡</button>
+    </div>
+
+    <article class="card persona">
+      <p class="eyebrow">年度人格</p>
+      <h2 id="persona-title"></h2>
+      <ul id="persona-traits"></ul>
+      <p class="muted">依你的資料用固定規則判斷，每一項都附上根據。</p>
+    </article>
+
+    <div class="cards" id="source-cards"></div>
+    <p class="muted" id="missing"></p>
+
+    <details class="files">
+      <summary>已載入的檔案</summary>
+      <ul id="file-list"></ul>
+      <div class="row">
+        <button class="btn" id="more-btn" type="button">加入更多檔案</button>
+        <button class="btn btn-quiet" id="clear-btn" type="button">清除資料</button>
+      </div>
+    </details>
+  </section>
+</main>
+</body>
+</html>
